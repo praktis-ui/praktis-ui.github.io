@@ -998,6 +998,167 @@
       ],
       "import": "import { IconButton, IconDownload2, IconEye, IconRemove, IconTrash } from 'praktis-ui-kit';\nimport { IconRemove } from '../../icons';"
     },
+    "ui-kit-statusbutton": {
+      "id": "ui-kit-statusbutton",
+      "name": "StatusButton",
+      "path": "./src/components/StatusButton/StatusButton.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "StatusButton",
+        "definedInFile": "./src/components/StatusButton/StatusButton.tsx",
+        "actualName": "StatusButton",
+        "exportName": "StatusButton",
+        "props": {
+          "options": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "StatusOption"
+                }
+              ],
+              "raw": "StatusOption[]"
+            },
+            "description": "Статусы в меню. Цвет кнопки — цвет выбранного."
+          },
+          "value": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "defaultValue": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "onChange": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(value: string, option: StatusOption) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "value"
+                  },
+                  {
+                    "type": {
+                      "name": "StatusOption"
+                    },
+                    "name": "option"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "placeholder": {
+            "required": false,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": "Подпись, пока статус не выбран (кнопка серая).",
+            "defaultValue": {
+              "value": "'Статус'",
+              "computed": false
+            }
+          },
+          "disabled": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "menuWidth": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "number | string",
+              "elements": [
+                {
+                  "name": "number"
+                },
+                {
+                  "name": "string"
+                }
+              ]
+            },
+            "description": "Ширина меню. По умолчанию — по самому длинному статусу."
+          },
+          "className": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "forceState": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'hover' | 'focus' | 'open'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'hover'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'focus'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'open'"
+                }
+              ]
+            },
+            "description": "Показать вид кнопки принудительно — для витрины (меню при этом не открывается)."
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "ui-kit-statusbutton--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <StatusButton\n    options={[\n      { value: 'backlog', label: 'Бэклог', color: 'black' },\n      { value: 'todo', label: 'К выполнению', color: 'grey' },\n      { value: 'progress', label: 'В работе', color: 'blue' },\n      { value: 'review', label: 'На проверке', color: 'purple' },\n      { value: 'waiting', label: 'Ожидает ответа', color: 'yellow' },\n      { value: 'rework', label: 'На доработке', color: 'orange' },\n      { value: 'done', label: 'Готово', color: 'green' },\n    ]}\n    defaultValue=\"progress\" />;"
+        },
+        {
+          "id": "ui-kit-statusbutton--all-colors",
+          "name": "Цвета и состояния",
+          "snippet": "const AllColors = () => (\n  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, max-content)', gap: '8px 24px', fontFamily: 'Inter, sans-serif' }}>\n    {(['default', 'hover', 'focus', 'open', 'disabled'] as const).map((state) =>\n      COLORS.map(([color, label]) => (\n        <div key={state + color}>\n          <StatusButton\n            options={[{ value: color, label, color }]}\n            value={color}\n            disabled={state === 'disabled'}\n            forceState={state === 'default' || state === 'disabled' ? undefined : state}\n          />\n        </div>\n      )),\n    )}\n  </div>\n);"
+        },
+        {
+          "id": "ui-kit-statusbutton--in-kanban",
+          "name": "В карточке канбана",
+          "snippet": "const InKanban = () => <KanbanCard title=\"Согласовать исполнительную схему корпуса 2\" />;"
+        },
+        {
+          "id": "ui-kit-statusbutton--empty",
+          "name": "Без статуса",
+          "snippet": "const Empty = () => <StatusButton\n    options={[\n      { value: 'backlog', label: 'Бэклог', color: 'black' },\n      { value: 'todo', label: 'К выполнению', color: 'grey' },\n      { value: 'progress', label: 'В работе', color: 'blue' },\n      { value: 'review', label: 'На проверке', color: 'purple' },\n      { value: 'waiting', label: 'Ожидает ответа', color: 'yellow' },\n      { value: 'rework', label: 'На доработке', color: 'orange' },\n      { value: 'done', label: 'Готово', color: 'green' },\n    ]}\n    defaultValue={undefined}\n    placeholder=\"Выберите статус\" />;"
+        }
+      ],
+      "import": "import { StatusButton } from 'praktis-ui-kit';"
+    },
     "ui-kit-form-fields": {
       "id": "ui-kit-form-fields",
       "name": "Форма",
@@ -3372,6 +3533,44 @@
               "value": "false",
               "computed": false
             }
+          },
+          "color": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'black' | 'grey' | 'green' | 'orange' | 'blue' | 'purple' | 'yellow'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'black'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'grey'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'green'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'orange'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'blue'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'purple'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'yellow'"
+                }
+              ]
+            },
+            "description": "Цвет пункта (статус). Без него — обычный пункт (в Figma режим Default)."
           }
         },
         "composes": [
@@ -3398,6 +3597,11 @@
           "id": "ui-kit-dropdownmenuitem--states",
           "name": "States",
           "snippet": "const States = () => <Panel>\n    <DropdownMenuItem\n        mark=\"none\"\n        selected={false}\n        disabled={false}\n        multiline={false}\n        label=\"Default\"\n        icon={<IconUser size={16} />} />\n    <DropdownMenuItem\n        disabled={false}\n        multiline={false}\n        label=\"Selected\"\n        icon={<IconUser size={16} />}\n        selected\n        mark=\"tick\" />\n    <DropdownMenuItem\n        mark=\"none\"\n        selected={false}\n        multiline={false}\n        label=\"Disabled\"\n        icon={<IconUser size={16} />}\n        disabled />\n    <DropdownMenuItem\n        multiline={false}\n        label=\"Disabled-Selected\"\n        icon={<IconUser size={16} />}\n        disabled\n        selected\n        mark=\"tick\" />\n</Panel>;"
+        },
+        {
+          "id": "ui-kit-dropdownmenuitem--colors",
+          "name": "Цветные пункты",
+          "snippet": "const Colors = args => <div\n    style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'flex-start' }}>\n    <Panel width={200}>\n        <DropdownMenuItem\n            mark=\"none\"\n            selected={false}\n            disabled={false}\n            multiline={false}\n            label=\"Новое\" />\n        <DropdownMenuItem\n            mark=\"none\"\n            selected={false}\n            disabled={false}\n            multiline={false}\n            label=\"На доработке\"\n            color=\"orange\" />\n        <DropdownMenuItem\n            mark=\"none\"\n            selected={false}\n            disabled={false}\n            multiline={false}\n            label=\"Подписано\"\n            color=\"green\" />\n    </Panel>\n    <Panel width={200}>\n        {COLOR_ITEMS.map(([color, label]) => (\n          <DropdownMenuItem {...args} key={color} label={label} color={color} />\n        ))}\n    </Panel>\n    <Panel width={200}>\n        {COLOR_ITEMS.map(([color, label]) => (\n          <DropdownMenuItem {...args} key={color} label={label} color={color} mark=\"tick\" selected />\n        ))}\n    </Panel>\n    <Panel width={200}>\n        <DropdownMenuItem\n            mark=\"none\"\n            selected={false}\n            multiline={false}\n            label=\"На доработке\"\n            color=\"orange\"\n            disabled />\n        <DropdownMenuItem\n            multiline={false}\n            label=\"Готово\"\n            color=\"green\"\n            mark=\"tick\"\n            disabled\n            selected />\n    </Panel>\n</div>;"
         },
         {
           "id": "ui-kit-dropdownmenuitem--multiline",
@@ -3577,6 +3781,131 @@
         }
       ],
       "import": "import {\n  CloudIcon,\n  HeaderAccount,\n  HeaderAppButton,\n  HeaderButton,\n  HeaderLogo,\n  HeaderMenuItem,\n  IconBookmark,\n  IconBuilding05,\n  TasksIcon,\n} from 'praktis-ui-kit';"
+    },
+    "ui-kit-lens-tabs": {
+      "id": "ui-kit-lens-tabs",
+      "name": "LensTabs",
+      "path": "./src/components/LensTabs/LensTabs.stories.tsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "LensTabs",
+        "definedInFile": "./src/components/LensTabs/LensTabs.tsx",
+        "actualName": "LensTabs",
+        "exportName": "LensTabs",
+        "props": {
+          "items": {
+            "required": true,
+            "tsType": {
+              "name": "Array",
+              "elements": [
+                {
+                  "name": "LensTabItem"
+                }
+              ],
+              "raw": "LensTabItem[]"
+            },
+            "description": ""
+          },
+          "activeKey": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "defaultActiveKey": {
+            "required": false,
+            "tsType": {
+              "name": "string"
+            },
+            "description": ""
+          },
+          "onChange": {
+            "required": false,
+            "tsType": {
+              "name": "signature",
+              "type": "function",
+              "raw": "(key: string) => void",
+              "signature": {
+                "arguments": [
+                  {
+                    "type": {
+                      "name": "string"
+                    },
+                    "name": "key"
+                  }
+                ],
+                "return": {
+                  "name": "void"
+                }
+              }
+            },
+            "description": ""
+          },
+          "on": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'grey' | 'white'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'grey'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'white'"
+                }
+              ]
+            },
+            "description": "Фон под вкладками. `grey` (по умолчанию) — страница bg/grey-page-full, плашка белая; `white` — белая подложка, плашка серая.",
+            "defaultValue": {
+              "value": "'grey'",
+              "computed": false
+            }
+          },
+          "children": {
+            "required": false,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": "Содержимое под вкладками (панель выбранной вкладки). Без children — только ряд вкладок."
+          }
+        },
+        "composes": [
+          "Omit"
+        ]
+      },
+      "stories": [
+        {
+          "id": "ui-kit-lens-tabs--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <Demo\n    items={[\n      { key: 'docs', label: 'Документы', icon: <IconDoc />, mark: { color: 'orange', text: '12 на согласовании' } },\n      { key: 'info', label: 'Инфо', icon: <IconInformation /> },\n      { key: 'viewer', label: 'Вьювер', icon: <Icon3dView /> },\n      { key: 'boards', label: 'Доски', icon: <IconBoard />, mark: { color: 'green', text: '2 новых' } },\n    ]}\n    on=\"grey\" />;"
+        },
+        {
+          "id": "ui-kit-lens-tabs--on-white",
+          "name": "На белом фоне",
+          "snippet": "const OnWhite = () => <Demo items={SECTIONS} on=\"white\" />;"
+        },
+        {
+          "id": "ui-kit-lens-tabs--disabled",
+          "name": "Неактивная вкладка",
+          "snippet": "const Disabled = () => <Demo items={[...SECTIONS, { key: 'archive', label: 'Архив', disabled: true }]} />;"
+        },
+        {
+          "id": "ui-kit-lens-tabs--without-icons",
+          "name": "Без иконок",
+          "snippet": "const WithoutIcons = () => (\n  <Demo\n    items={[\n      { key: 'all', label: 'Все' },\n      { key: 'mine', label: 'Мои', mark: { color: 'orange', text: '3 требуют действия' } },\n      { key: 'done', label: 'Завершённые' },\n    ]}\n  />\n);"
+        },
+        {
+          "id": "ui-kit-lens-tabs--many-tabs",
+          "name": "Не помещаются",
+          "snippet": "const ManyTabs = () => (\n  <Demo\n    items={[\n      ...SECTIONS,\n      { key: 'remarks', label: 'Замечания', icon: <IconDoc /> },\n      { key: 'schedule', label: 'График работ', icon: <IconBoard /> },\n      { key: 'contracts', label: 'Договоры и допсоглашения', icon: <IconDoc /> },\n      { key: 'archive', label: 'Архив', icon: <IconInformation /> },\n    ]}\n  />\n);"
+        }
+      ],
+      "import": "import { Icon3dView, IconBoard, IconDoc, IconInformation, LensTabs, Surface } from 'praktis-ui-kit';\nimport { IconDoc, IconInformation, Icon3dView, IconBoard } from '../../icons';"
     },
     "ui-kit-pagination": {
       "id": "ui-kit-pagination",
@@ -4819,7 +5148,7 @@
         {
           "id": "ui-kit-table-table--sticky-header",
           "name": "Прилипающая шапка",
-          "snippet": "const StickyHeader = () => (\n  <div style={{ height: 420, overflow: 'auto' }}>\n    <Live sticky withPagination={false} />\n  </div>\n);"
+          "snippet": "const StickyHeader = () => (\n  <div className={scrollbarClass.s} style={{ height: 420 }}>\n    <Live sticky withPagination={false} />\n  </div>\n);"
         },
         {
           "id": "ui-kit-table-table--with-tags",
@@ -9207,6 +9536,6 @@
   },
   "meta": {
     "docgen": "react-docgen",
-    "durationMs": 3304
+    "durationMs": 2464
   }
 }
